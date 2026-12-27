@@ -22,11 +22,11 @@ export const STUDIO_INFO = {
 };
 
 export const CAPABILITIES = [
-  "Web Application Architecture & Next.js Engineering",
+  "Full Stack Web Architecture & Next.js Engineering",
   "DevSecMLOps Pipelines, CI/CD & Cloud Security",
-  "Swiss-Editorial Brand & Design Systems",
+  "Cybersecurity Red Teaming & Penetration Testing",
   "Backend APIs & Observable Data Services",
-  "Accessibility, Responsive Reflow & QA Audits",
+  "Swiss-Editorial Frontend & Design Systems",
 ];
 
 export const PRINCIPLES = [

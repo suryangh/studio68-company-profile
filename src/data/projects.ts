@@ -88,10 +88,10 @@ export const PROJECTS: ProjectCaseStudy[] = [
     ],
     credits: [
       { role: "DEVSECMLOPS ENGINEER", memberSlug: "muhamad-surya-nugraha" },
+      { role: "CYBERSECURITY RED TEAM", memberSlug: "tegar-fadillah" },
+      { role: "FULL STACK ENGINEER", memberSlug: "muhammad-hafid-sukarno" },
       { role: "BACKEND & SYSTEMS", memberSlug: "m-syahputra-atanggae" },
       { role: "FRONTEND ARCHITECT", memberSlug: "kevin-septianus-tjahjadi" },
-      { role: "DESIGN SYSTEMS", memberSlug: "tegar-fadillah" },
-      { role: "QA & ACCESSIBILITY", memberSlug: "muhammad-hafid-sukarno" },
     ],
   },
   {
@@ -147,10 +147,10 @@ export const PROJECTS: ProjectCaseStudy[] = [
       },
     ],
     credits: [
-      { role: "DESIGN SYSTEMS LEAD", memberSlug: "tegar-fadillah" },
       { role: "FRONTEND ARCHITECT", memberSlug: "kevin-septianus-tjahjadi" },
-      { role: "PRODUCT & QA", memberSlug: "muhammad-hafid-sukarno" },
+      { role: "FULL STACK ENGINEER", memberSlug: "muhammad-hafid-sukarno" },
       { role: "DEVSECMLOPS", memberSlug: "muhamad-surya-nugraha" },
+      { role: "CYBERSECURITY RED TEAM", memberSlug: "tegar-fadillah" },
       { role: "SYSTEMS ENGINEER", memberSlug: "m-syahputra-atanggae" },
     ],
   },
@@ -208,10 +208,10 @@ export const PROJECTS: ProjectCaseStudy[] = [
     ],
     credits: [
       { role: "BACKEND & SYSTEMS", memberSlug: "m-syahputra-atanggae" },
+      { role: "FULL STACK ENGINEER", memberSlug: "muhammad-hafid-sukarno" },
       { role: "DEVSECMLOPS ENGINEER", memberSlug: "muhamad-surya-nugraha" },
-      { role: "PRODUCT DESIGN & QA", memberSlug: "muhammad-hafid-sukarno" },
+      { role: "CYBERSECURITY RED TEAM", memberSlug: "tegar-fadillah" },
       { role: "FRONTEND ARCHITECT", memberSlug: "kevin-septianus-tjahjadi" },
-      { role: "VISUAL DIRECTION", memberSlug: "tegar-fadillah" },
     ],
   },
   {
@@ -251,6 +251,7 @@ export const PROJECTS: ProjectCaseStudy[] = [
     ],
     credits: [
       { role: "DEVSECMLOPS ENGINEER", memberSlug: "muhamad-surya-nugraha" },
+      { role: "CYBERSECURITY RED TEAM", memberSlug: "tegar-fadillah" },
       { role: "BACKEND & SYSTEMS", memberSlug: "m-syahputra-atanggae" },
     ],
   },
@@ -290,8 +291,8 @@ export const PROJECTS: ProjectCaseStudy[] = [
       },
     ],
     credits: [
-      { role: "DESIGN SYSTEMS", memberSlug: "tegar-fadillah" },
       { role: "FRONTEND ARCHITECT", memberSlug: "kevin-septianus-tjahjadi" },
+      { role: "FULL STACK ENGINEER", memberSlug: "muhammad-hafid-sukarno" },
     ],
   },
   {
@@ -330,7 +331,8 @@ export const PROJECTS: ProjectCaseStudy[] = [
       },
     ],
     credits: [
-      { role: "PRODUCT & QA", memberSlug: "muhammad-hafid-sukarno" },
+      { role: "FULL STACK ENGINEER", memberSlug: "muhammad-hafid-sukarno" },
+      { role: "CYBERSECURITY RED TEAM", memberSlug: "tegar-fadillah" },
       { role: "FRONTEND ARCHITECT", memberSlug: "kevin-septianus-tjahjadi" },
     ],
   },

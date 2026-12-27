@@ -8,9 +8,9 @@ Independent five-person design and engineering collective website built with **N
 |---|---|---|
 | **Muhamad Surya Nugraha** | `102022680017` | DevSecMLOps Engineer |
 | **Kevin Septianus Tjahjadi** | `102022680021` | Creative Technologist & Frontend Architect |
-| **Tegar Fadillah** | `102022680009` | Head of Visual & Design Systems |
+| **Tegar Fadillah** | `102022680009` | Cybersecurity Red Team |
 | **M Syahputra Atanggae** | `102022680029` | Backend & Systems Engineer |
-| **Muhammad Hafid Sukarno** | `102022680016` | Product Designer & QA Strategist |
+| **Muhammad Hafid Sukarno** | `102022680016` | Full Stack Engineer |
 
 ## Architecture & Highlights
 
