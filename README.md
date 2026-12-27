@@ -1,37 +1,58 @@
-# Studio 68 — Company Profile
+# Studio 68 - Company Profile (AWS Cloud Computing Architecture)
 
-Independent five-person design and engineering collective website built with **Next.js (App Router)**, **TypeScript**, **Tailwind CSS v4**, **GSAP**, and **Lenis**, following the measured Swiss-Brutalist Editorial specification in [design.md](./design.md).
+Website company profile kelompok Studio 68 berbasis **Next.js (App Router)**, **TypeScript**, **Tailwind CSS v4**, dan **MySQL/MariaDB** (`mysql2`) yang dirancang untuk arsitektur **1 Load Balancer (AWS ALB) + 2 EC2 Web Server + 1 EC2 Database Server**.
 
-## Team (Commoners)
+## Data Anggota Kelompok (Tabel MySQL: `anggota_kelompok`)
 
-| Name | NIM | Role |
+| Nama | NIM | Peran |
 |---|---|---|
-| **Muhamad Surya Nugraha** | `102022680017` | DevSecMLOps Engineer |
-| **Kevin Septianus Tjahjadi** | `102022680021` | Creative Technologist & Frontend Architect |
-| **Tegar Fadillah** | `102022680009` | Cybersecurity Red Team |
-| **M Syahputra Atanggae** | `102022680029` | Backend & Systems Engineer |
-| **Muhammad Hafid Sukarno** | `102022680016` | Full Stack Developer |
+| **Tegar Fadillah** | `102022680009` | Mahasiswa |
+| **Kevin Septianus Tjahjadi** | `102022680021` | Mahasiswa |
+| **Muhamad Surya Nugraha** | `102022680017` | Mahasiswa |
+| **Muhammad Hafid Sukarno** | `102022680016` | Mahasiswa |
+| **M Syahputra Atanggae** | `102022680029` | Mahasiswa |
 
-## Architecture & Highlights
+## Fitur Utama
 
-- **Design System (`design.md`):** Off-white (`#f4f4f4`) + Charcoal (`#252424`) + Electric Acid-Yellow (`#ffea28`), zero-gap `1px` hairline grid overlays, dual Light/Dark `[data-theme]` switching, and tactile analog film-grain backdrop.
-- **Desktop Horizontal Scroll Showcase (`/`):** Vertical wheel maps smoothly to horizontal navigation inside the `calc(100svh - 156px)` gallery frame, with keyboard controls and automatic vertical reflow on mobile/tablet.
-- **Interactive Meet the Team (`/commoners` & `/commoners/[slug]`):** 2-column 50/50 split-tile directory with bottom-up solid curtain wipe (`height: 0 -> 100%`), `#ffea28` color inversion, and portrait zoom.
-- **Full Multi-Page Experience:** `/`, `/work`, `/work/[slug]`, `/expertise`, `/commoners`, `/commoners/[slug]`, `/careers`, and `/contact`.
-- **Accessibility:** WCAG AA contrast pairs, visible `:focus-visible` outlines across both themes, keyboard-accessible mobile drawer (`Escape` close), marquee pause/play controls, and full `prefers-reduced-motion` support.
+- **Terhubung Langsung ke Database Server MySQL (`src/lib/db.ts`):**
+  - Halaman `/` dan `/commoners` menarik daftar anggota kelompok langsung dari tabel `anggota_kelompok`.
+  - Halaman `/contact` menyimpan pesan pengunjung ke tabel `contact_messages` beserta identitas server yang menangani request.
+- **Autentikasi & Multi-Instance Session (`/login`, `/dashboard`):**
+  - Login menggunakan **NIM** atau **username** (`tegar`, `kevin`, `surya`, `hafid`, `syahputra`) dengan password default `studio68`.
+  - Session disimpan di tabel MySQL `sessions` (bukan memori lokal), sehingga user tetap login meskipun Load Balancer mengalihkan trafik antara **Web Server 1** dan **Web Server 2**.
+  - Dashboard (`/dashboard`) menyediakan CRUD penuh untuk data `anggota_kelompok`, daftar pesan `contact_messages`, tombol `SYNC / TEST LB`, dan logout.
+- **Indikator Instance Load Balancer:**
+  - Header menampilkan badge aktif `SERVER 1` / `SERVER 2` sesuai `.env.local` pada masing-masing EC2 Web Server.
+  - Endpoint `GET /api/health` mengembalikan `200 OK` beserta JSON status instance & database (cocok dijadikan Health Check Path di AWS Target Group).
 
-## Local Development
+## Setup Database Server (EC2 DB Server)
 
-```bash
-npm install
-npm run dev
-```
+1. Install MySQL/MariaDB di EC2 DB Server, lalu izinkan koneksi remote (`bind-address = 0.0.0.0`) dan restart service.
+2. Buat user database yang bisa diakses dari Web Server:
+   ```sql
+   CREATE USER 'studio68_user'@'%' IDENTIFIED BY 'studio68_password';
+   GRANT ALL PRIVILEGES ON studio68_db.* TO 'studio68_user'@'%';
+   FLUSH PRIVILEGES;
+   ```
+3. Import skema dan data awal (5 anggota + 5 akun login):
+   ```bash
+   mysql -u root -p < database/schema.sql
+   ```
+   *(Atau jalankan `npm run db:init` dari salah satu Web Server setelah `.env.local` diisi).*
 
-Open `http://localhost:3000` in your browser.
+## Setup Web Server 1 & Web Server 2 (EC2)
 
-## Production Build
-
-```bash
-npm run build
-npm start
-```
+1. Clone repo, install dependency, lalu salin `.env.example` menjadi `.env.local`:
+   ```bash
+   npm install
+   cp .env.example .env.local
+   ```
+2. Isi `.env.local` dengan **Private IP EC2 DB Server**:
+   - Di **Web Server 1**: set `SERVER_ID=SERVER 1` dan `SERVER_NUMBER=1`
+   - Di **Web Server 2**: set `SERVER_ID=SERVER 2` dan `SERVER_NUMBER=2`
+3. Build dan jalankan di port 80 (atau port 3000 dengan Nginx reverse proxy / `PORT=80`):
+   ```bash
+   npm run build
+   PORT=3000 npm start
+   ```
+4. Pada AWS Target Group (`tg-cloud-web`), arahkan Health Check Path ke `/api/health` (atau `/`).

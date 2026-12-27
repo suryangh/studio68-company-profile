@@ -1,6 +1,7 @@
 "use client";
 
 import React, { useState } from "react";
+import Link from "next/link";
 import { AnimatedBorders } from "./AnimatedBorders";
 
 type FormStatus = "idle" | "submitting" | "success" | "error";
@@ -12,27 +13,51 @@ export function ContactForm() {
   const [message, setMessage] = useState("");
   const [status, setStatus] = useState<FormStatus>("idle");
   const [errorMsg, setErrorMsg] = useState("");
+  const [handledByServer, setHandledByServer] = useState("");
 
-  const handleSubmit = (e: React.FormEvent) => {
+  const handleSubmit = async (e: React.FormEvent) => {
     e.preventDefault();
     setErrorMsg("");
 
     if (!name.trim() || !email.trim() || !message.trim()) {
       setStatus("error");
-      setErrorMsg("Please fill in your name, email address, and project message before sending.");
+      setErrorMsg("Isi nama, alamat email, dan pesan proyek sebelum mengirim.");
       return;
     }
 
     if (!/^[^\s@]+@[^\s@]+\.[^\s@]+$/.test(email.trim())) {
       setStatus("error");
-      setErrorMsg("Please enter a valid email address (for example: email@example.com).");
+      setErrorMsg("Masukkan alamat email yang valid (contoh: nama@email.com).");
       return;
     }
 
     setStatus("submitting");
-    window.setTimeout(() => {
+
+    try {
+      const res = await fetch("/api/contact", {
+        method: "POST",
+        headers: { "Content-Type": "application/json" },
+        body: JSON.stringify({
+          nama: name.trim(),
+          email: email.trim(),
+          topik: topic,
+          pesan: message.trim(),
+        }),
+      });
+
+      const data = await res.json();
+      if (!res.ok) {
+        setStatus("error");
+        setErrorMsg(data?.error || "Gagal menyimpan pesan ke database.");
+        return;
+      }
+
+      setHandledByServer(data?.handledByServer || "SERVER");
       setStatus("success");
-    }, 350);
+    } catch {
+      setStatus("error");
+      setErrorMsg("Koneksi jaringan gagal saat menghubungi server.");
+    }
   };
 
   if (status === "success") {
@@ -42,24 +67,22 @@ export function ContactForm() {
           className="font-tech inline-block px-3 py-1 text-xs uppercase mb-4 on-yellow"
           style={{ backgroundColor: "var(--accent-color)", color: "var(--black)" }}
         >
-          MESSAGE RECORDED
+          SAVED TO MYSQL ({handledByServer})
         </span>
         <h3 className="font-editorial text-2xl sm:text-3xl font-medium m-0 mb-3">
-          Thanks, {name}. Your brief for {topic} is ready.
+          Terima kasih, {name}. Pesan untuk {topic} sudah tersimpan di Database Server.
         </h3>
-        <p className="font-editorial text-base leading-relaxed mb-6 max-w-[48ch]">
-          This static site stores no backend submissions yet. You can send the prepared note directly via your mail client or start another message below.
+        <p className="font-editorial text-base leading-relaxed mb-6 max-w-[52ch]">
+          Pesan kamu diterima oleh instance <strong>{handledByServer}</strong> dan langsung tersimpan ke tabel <code>contact_messages</code> sehingga dapat dilihat oleh anggota kelompok di Dashboard.
         </p>
         <div className="flex flex-wrap gap-3">
-          <a
-            href={`mailto:hello@studio68.dev?subject=${encodeURIComponent(
-              `[Studio 68] ${topic} from ${name}`
-            )}&body=${encodeURIComponent(message)}`}
+          <Link
+            href="/dashboard"
             className="font-tech inline-flex items-center justify-center min-h-[46px] px-5 text-sm uppercase no-underline on-yellow border border-[#252424]"
             style={{ backgroundColor: "var(--accent-color)", color: "var(--black)" }}
           >
-            OPEN IN EMAIL CLIENT ↗
-          </a>
+            LIHAT DI DASHBOARD
+          </Link>
           <button
             type="button"
             onClick={() => {
@@ -75,9 +98,10 @@ export function ContactForm() {
               backgroundColor: "transparent",
             }}
           >
-            SEND ANOTHER NOTE
+            KIRIM PESAN LAIN
           </button>
         </div>
+        <AnimatedBorders bottom />
       </div>
     );
   }
@@ -95,7 +119,7 @@ export function ContactForm() {
             type="text"
             value={name}
             onChange={(e) => setName(e.target.value)}
-            placeholder="Your Name"
+            placeholder="Nama Lengkap"
             required
             className="w-full min-h-[46px] px-3.5 py-2.5 text-base font-editorial border rounded-none bg-transparent"
             style={{ borderColor: "var(--fg-color)", color: "var(--fg-color)" }}
@@ -153,7 +177,7 @@ export function ContactForm() {
           rows={4}
           value={message}
           onChange={(e) => setMessage(e.target.value)}
-          placeholder="Describe your timeline, technical goals, or question..."
+          placeholder="Tulis pesan atau pertanyaan untuk tim Studio 68..."
           required
           className="w-full p-3.5 text-base font-editorial border rounded-none bg-transparent resize-y"
           style={{ borderColor: "var(--fg-color)", color: "var(--fg-color)" }}
@@ -170,17 +194,17 @@ export function ContactForm() {
             color: "var(--black)",
           }}
         >
-          VALIDATION ERROR: {errorMsg}
+          ERROR: {errorMsg}
         </div>
       )}
 
       <button
         type="submit"
         disabled={status === "submitting"}
-        className="font-tech inline-flex items-center justify-center min-h-[48px] px-7 text-sm uppercase border border-[#252424] on-yellow transition-opacity"
+        className="font-tech inline-flex items-center justify-center min-h-[48px] px-7 text-sm uppercase border border-[#252424] on-yellow transition-opacity disabled:opacity-60"
         style={{ backgroundColor: "var(--accent-color)", color: "var(--black)" }}
       >
-        {status === "submitting" ? "PREPARING BRIEF..." : "PREPARE PROJECT BRIEF ↗"}
+        {status === "submitting" ? "SAVING TO DATABASE..." : "SUBMIT TO DATABASE"}
       </button>
 
       <AnimatedBorders bottom />

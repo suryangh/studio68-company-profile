@@ -4,14 +4,26 @@ import React, { useEffect, useRef, useState } from "react";
 import Link from "next/link";
 import gsap from "gsap";
 import { STUDIO_INFO } from "@/data/studio";
-import { TEAM_MEMBERS } from "@/data/team";
+import type { TeamMember } from "@/data/team";
 import { FEATURED_PROJECTS } from "@/data/projects";
 import { AnimatedBorders } from "./AnimatedBorders";
 import { HeroInteractiveMark } from "./HeroInteractiveMark";
 import { EditorialPortrait } from "./EditorialPortrait";
 import { ProjectArtwork } from "./ProjectArtwork";
 
-export function HomeHorizontalTrack() {
+interface HomeHorizontalTrackProps {
+  members: TeamMember[];
+  dbConnected: boolean;
+  dbError: string | null;
+  serverId: string;
+}
+
+export function HomeHorizontalTrack({
+  members,
+  dbConnected,
+  dbError,
+  serverId,
+}: HomeHorizontalTrackProps) {
   const viewportRef = useRef<HTMLDivElement>(null);
   const heroTextRef = useRef<HTMLDivElement>(null);
   const [scrollPct, setScrollPct] = useState(0);
@@ -280,31 +292,45 @@ export function HomeHorizontalTrack() {
 
         {/* ================================================================
             CHUNK 3 — MEET THE TEAM (.person-tile) + WORK MOSAIC (2 Rows)
-            ONLY the 5 specified team members!
+            Data anggota ditarik langsung dari MySQL (anggota_kelompok)
             ================================================================ */}
         <section
           aria-label="Selected Work and Commoners"
           className="relative grid grid-cols-1 sm:grid-cols-2 lg:grid-cols-10 lg:grid-rows-2 lg:h-full lg:w-[1720px] shrink-0"
         >
-          {/* Row 1 Col 1-2: Muhamad Surya Nugraha (DevSecMLOps Engineer) */}
+          {/* Row 1 Col 1-2: Member 1 from DB */}
           <div className="relative h-[340px] lg:h-full lg:col-span-2">
-            <Link
-              href={`/commoners/${TEAM_MEMBERS[0].slug}`}
-              className="person-tile"
-              data-cursor="pointer"
-            >
-              <div className="person-tile-media">
-                <EditorialPortrait member={TEAM_MEMBERS[0]} compact />
+            {members[0] ? (
+              <Link
+                href={`/commoners/${members[0].slug}`}
+                className="person-tile"
+                data-cursor="pointer"
+              >
+                <div className="person-tile-media">
+                  <EditorialPortrait member={members[0]} compact />
+                </div>
+                <div className="person-tile-overlay">
+                  <span className="person-tile-line text-sm lg:text-base font-medium">
+                    {members[0].name}
+                  </span>
+                  <span className="person-tile-line person-tile-role text-xs lg:text-sm">
+                    {members[0].peran || "Mahasiswa"} / {members[0].nim}
+                  </span>
+                </div>
+              </Link>
+            ) : (
+              <div className="w-full h-full flex flex-col justify-between p-5 font-tech text-xs uppercase">
+                <span>MYSQL STATUS: {dbConnected ? "EMPTY" : "OFFLINE"}</span>
+                <p className="font-editorial text-sm normal-case m-0" style={{ color: "var(--mid-color)" }}>
+                  {dbConnected
+                    ? "Belum ada data anggota di tabel anggota_kelompok."
+                    : `Database belum terhubung${dbError ? ` (${dbError})` : ""}.`}
+                </p>
+                <Link href="/dashboard" className="underline" style={{ color: "var(--fg-color)" }}>
+                  KELOLA DI DASHBOARD
+                </Link>
               </div>
-              <div className="person-tile-overlay">
-                <span className="person-tile-line text-sm lg:text-base font-medium">
-                  {TEAM_MEMBERS[0].name}
-                </span>
-                <span className="person-tile-line person-tile-role text-xs lg:text-sm">
-                  {TEAM_MEMBERS[0].role}
-                </span>
-              </div>
-            </Link>
+            )}
             <AnimatedBorders right bottom />
           </div>
 
@@ -323,91 +349,115 @@ export function HomeHorizontalTrack() {
             <AnimatedBorders right bottom />
           </div>
 
-          {/* Row 1 Col 7-8: Kevin Septianus Tjahjadi */}
+          {/* Row 1 Col 7-8: Member 2 from DB */}
           <div className="relative h-[340px] lg:h-full lg:col-span-2">
-            <Link
-              href={`/commoners/${TEAM_MEMBERS[1].slug}`}
-              className="person-tile"
-              data-cursor="pointer"
-            >
-              <div className="person-tile-media">
-                <EditorialPortrait member={TEAM_MEMBERS[1]} compact />
+            {members[1] ? (
+              <Link
+                href={`/commoners/${members[1].slug}`}
+                className="person-tile"
+                data-cursor="pointer"
+              >
+                <div className="person-tile-media">
+                  <EditorialPortrait member={members[1]} compact />
+                </div>
+                <div className="person-tile-overlay">
+                  <span className="person-tile-line text-sm lg:text-base font-medium">
+                    {members[1].name}
+                  </span>
+                  <span className="person-tile-line person-tile-role text-xs lg:text-sm">
+                    {members[1].peran || "Mahasiswa"} / {members[1].nim}
+                  </span>
+                </div>
+              </Link>
+            ) : (
+              <div className="w-full h-full flex items-center justify-center p-5 font-tech text-xs uppercase" style={{ color: "var(--mid-color)" }}>
+                SLOT 02 / MENUNGGU DATA DB
               </div>
-              <div className="person-tile-overlay">
-                <span className="person-tile-line text-sm lg:text-base font-medium">
-                  {TEAM_MEMBERS[1].name}
-                </span>
-                <span className="person-tile-line person-tile-role text-xs lg:text-sm">
-                  {TEAM_MEMBERS[1].role}
-                </span>
-              </div>
-            </Link>
+            )}
             <AnimatedBorders right bottom />
           </div>
 
-          {/* Row 1 Col 9-10: Tegar Fadillah */}
+          {/* Row 1 Col 9-10: Member 3 from DB */}
           <div className="relative h-[340px] lg:h-full lg:col-span-2">
-            <Link
-              href={`/commoners/${TEAM_MEMBERS[2].slug}`}
-              className="person-tile"
-              data-cursor="pointer"
-            >
-              <div className="person-tile-media">
-                <EditorialPortrait member={TEAM_MEMBERS[2]} compact />
+            {members[2] ? (
+              <Link
+                href={`/commoners/${members[2].slug}`}
+                className="person-tile"
+                data-cursor="pointer"
+              >
+                <div className="person-tile-media">
+                  <EditorialPortrait member={members[2]} compact />
+                </div>
+                <div className="person-tile-overlay">
+                  <span className="person-tile-line text-sm lg:text-base font-medium">
+                    {members[2].name}
+                  </span>
+                  <span className="person-tile-line person-tile-role text-xs lg:text-sm">
+                    {members[2].peran || "Mahasiswa"} / {members[2].nim}
+                  </span>
+                </div>
+              </Link>
+            ) : (
+              <div className="w-full h-full flex items-center justify-center p-5 font-tech text-xs uppercase" style={{ color: "var(--mid-color)" }}>
+                SLOT 03 / MENUNGGU DATA DB
               </div>
-              <div className="person-tile-overlay">
-                <span className="person-tile-line text-sm lg:text-base font-medium">
-                  {TEAM_MEMBERS[2].name}
-                </span>
-                <span className="person-tile-line person-tile-role text-xs lg:text-sm">
-                  {TEAM_MEMBERS[2].role}
-                </span>
-              </div>
-            </Link>
+            )}
             <AnimatedBorders right bottom />
           </div>
 
-          {/* Row 2 Col 1-2: M Syahputra Atanggae */}
+          {/* Row 2 Col 1-2: Member 4 from DB */}
           <div className="relative h-[340px] lg:h-full lg:col-span-2">
-            <Link
-              href={`/commoners/${TEAM_MEMBERS[3].slug}`}
-              className="person-tile"
-              data-cursor="pointer"
-            >
-              <div className="person-tile-media">
-                <EditorialPortrait member={TEAM_MEMBERS[3]} compact />
+            {members[3] ? (
+              <Link
+                href={`/commoners/${members[3].slug}`}
+                className="person-tile"
+                data-cursor="pointer"
+              >
+                <div className="person-tile-media">
+                  <EditorialPortrait member={members[3]} compact />
+                </div>
+                <div className="person-tile-overlay">
+                  <span className="person-tile-line text-sm lg:text-base font-medium">
+                    {members[3].name}
+                  </span>
+                  <span className="person-tile-line person-tile-role text-xs lg:text-sm">
+                    {members[3].peran || "Mahasiswa"} / {members[3].nim}
+                  </span>
+                </div>
+              </Link>
+            ) : (
+              <div className="w-full h-full flex items-center justify-center p-5 font-tech text-xs uppercase" style={{ color: "var(--mid-color)" }}>
+                SLOT 04 / MENUNGGU DATA DB
               </div>
-              <div className="person-tile-overlay">
-                <span className="person-tile-line text-sm lg:text-base font-medium">
-                  {TEAM_MEMBERS[3].name}
-                </span>
-                <span className="person-tile-line person-tile-role text-xs lg:text-sm">
-                  {TEAM_MEMBERS[3].role}
-                </span>
-              </div>
-            </Link>
+            )}
             <AnimatedBorders right bottom />
           </div>
 
-          {/* Row 2 Col 3-4: Muhammad Hafid Sukarno */}
+          {/* Row 2 Col 3-4: Member 5 from DB */}
           <div className="relative h-[340px] lg:h-full lg:col-span-2">
-            <Link
-              href={`/commoners/${TEAM_MEMBERS[4].slug}`}
-              className="person-tile"
-              data-cursor="pointer"
-            >
-              <div className="person-tile-media">
-                <EditorialPortrait member={TEAM_MEMBERS[4]} compact />
+            {members[4] ? (
+              <Link
+                href={`/commoners/${members[4].slug}`}
+                className="person-tile"
+                data-cursor="pointer"
+              >
+                <div className="person-tile-media">
+                  <EditorialPortrait member={members[4]} compact />
+                </div>
+                <div className="person-tile-overlay">
+                  <span className="person-tile-line text-sm lg:text-base font-medium">
+                    {members[4].name}
+                  </span>
+                  <span className="person-tile-line person-tile-role text-xs lg:text-sm">
+                    {members[4].peran || "Mahasiswa"} / {members[4].nim}
+                  </span>
+                </div>
+              </Link>
+            ) : (
+              <div className="w-full h-full flex items-center justify-center p-5 font-tech text-xs uppercase" style={{ color: "var(--mid-color)" }}>
+                SLOT 05 / MENUNGGU DATA DB
               </div>
-              <div className="person-tile-overlay">
-                <span className="person-tile-line text-sm lg:text-base font-medium">
-                  {TEAM_MEMBERS[4].name}
-                </span>
-                <span className="person-tile-line person-tile-role text-xs lg:text-sm">
-                  {TEAM_MEMBERS[4].role}
-                </span>
-              </div>
-            </Link>
+            )}
             <AnimatedBorders right bottom />
           </div>
 
@@ -432,14 +482,14 @@ export function HomeHorizontalTrack() {
             style={{ backgroundColor: "var(--accent-color)", color: "var(--black)" }}
           >
             <span className="font-tech text-xs uppercase tracking-wider">
-              MEET THE TEAM / 05 MEMBERS
+              MYSQL ROSTER / {String(members.length).padStart(2, "0")} MEMBERS ({serverId})
             </span>
             <Link
               href="/commoners"
               className="font-editorial text-2xl lg:text-3xl font-medium leading-tight no-underline text-[#252424] hover:underline underline-offset-4"
               data-cursor="pointer"
             >
-              Meet all five Commoners ↗
+              View Commoners &amp; DB Table ↗
             </Link>
             <AnimatedBorders right bottom />
           </div>

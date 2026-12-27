@@ -8,13 +8,26 @@ import { useTheme } from "./ThemeProvider";
 import { CustomCursor } from "./CustomCursor";
 import { AnimatedBorders } from "./AnimatedBorders";
 
-const NAV_ITEMS = [
+const PUBLIC_NAV_ITEMS = [
   { label: "WORK", href: "/work" },
   { label: "EXPERTISE", href: "/expertise" },
   { label: "COMMONERS", href: "/commoners" },
   { label: "CAREERS", href: "/careers" },
   { label: "CONTACT", href: "/contact" },
 ];
+
+export interface ShellUser {
+  nama: string;
+  nim: string;
+  peran: string;
+}
+
+interface SiteShellProps {
+  children: React.ReactNode;
+  serverId: string;
+  serverNumber: string;
+  currentUser: ShellUser | null;
+}
 
 function formatBreadcrumb(pathname: string): { label: string; href: string }[] {
   const parts = pathname.split("/").filter(Boolean);
@@ -30,7 +43,12 @@ function formatBreadcrumb(pathname: string): { label: string; href: string }[] {
   return crumbs;
 }
 
-export function SiteShell({ children }: { children: React.ReactNode }) {
+export function SiteShell({
+  children,
+  serverId,
+  serverNumber,
+  currentUser,
+}: SiteShellProps) {
   const pathname = usePathname();
   const { theme, toggleTheme } = useTheme();
   const [menuOpen, setMenuOpen] = useState(false);
@@ -38,6 +56,12 @@ export function SiteShell({ children }: { children: React.ReactNode }) {
   const menuBtnRef = useRef<HTMLButtonElement>(null);
   const isHome = pathname === "/";
   const crumbs = formatBreadcrumb(pathname);
+
+  const authNavItem = currentUser
+    ? { label: "DASHBOARD", href: "/dashboard" }
+    : { label: "LOGIN", href: "/login" };
+
+  const navItems = [...PUBLIC_NAV_ITEMS, authNavItem];
 
   // Close mobile menu on route change
   useEffect(() => {
@@ -117,7 +141,7 @@ export function SiteShell({ children }: { children: React.ReactNode }) {
       <header className="site-header">
         <div className="site-header-inner">
           {/* Left: Dynamic Breadcrumb */}
-          <nav aria-label="Breadcrumb" className="overflow-hidden">
+          <nav aria-label="Breadcrumb" className="overflow-hidden min-w-0">
             <ol className="flex items-center gap-1.5 list-none m-0 p-0 font-tech text-xs sm:text-sm md:text-base uppercase truncate">
               {crumbs.map((c, idx) => (
                 <li key={c.href} className="inline-flex items-center gap-1.5 min-w-0">
@@ -138,7 +162,7 @@ export function SiteShell({ children }: { children: React.ReactNode }) {
             </ol>
           </nav>
 
-          {/* Center: Geometric Studio 68 Wordmark (48x32) */}
+          {/* Center: Geometric Studio 68 Wordmark */}
           <Link
             href="/"
             aria-label="Studio 68 Home"
@@ -152,7 +176,6 @@ export function SiteShell({ children }: { children: React.ReactNode }) {
               fill="none"
               aria-hidden="true"
             >
-              {/* Geometric S-6-8 silhouette inspired by Swiss modular O-D-C geometry */}
               <circle cx="14" cy="22" r="13" fill="currentColor" />
               <circle cx="14" cy="22" r="5" fill="var(--bg-color)" />
               <path d="M29 9H42C49.18 9 55 14.82 55 22C55 29.18 49.18 35 42 35H29V9Z" fill="currentColor" />
@@ -163,12 +186,34 @@ export function SiteShell({ children }: { children: React.ReactNode }) {
             </svg>
           </Link>
 
-          {/* Right: Theme Dot Toggle + Mobile MENU Pill */}
-          <div className="flex items-center justify-end gap-3">
+          {/* Right: Load Balancer Instance Indicator + Login/Dashboard + Theme Dot + Mobile MENU */}
+          <div className="flex items-center justify-end gap-2 sm:gap-3 min-w-0">
+            {/* Functional Load Balancer Instance Indicator (Required by assignment spec) */}
+            <span
+              className="font-tech inline-flex items-center justify-center px-2 sm:px-2.5 h-[32px] text-[11px] sm:text-xs font-medium uppercase border border-[#252424] on-yellow whitespace-nowrap"
+              style={{ backgroundColor: "var(--accent-color)", color: "var(--black)" }}
+              title={`Active Web Server Instance: ${serverId}`}
+              aria-label={`Active Web Server Instance ${serverId}`}
+            >
+              <span className="hidden sm:inline">{serverId}</span>
+              <span className="sm:hidden">#{serverNumber}</span>
+            </span>
+
+            <Link
+              href={authNavItem.href}
+              className="hidden md:inline-flex font-tech items-center justify-center min-h-[36px] px-3 text-xs uppercase no-underline border transition-colors hover:bg-[var(--accent-color)] hover:text-[#252424]"
+              style={{
+                borderColor: "var(--fg-color)",
+                color: "var(--fg-color)",
+              }}
+            >
+              {authNavItem.label}
+            </Link>
+
             <button
               type="button"
               onClick={toggleTheme}
-              className="theme-dot-btn"
+              className="theme-dot-btn shrink-0"
               aria-label={theme === "light" ? "Switch to dark mode" : "Switch to light mode"}
               aria-pressed={theme === "dark"}
               title={theme === "light" ? "Switch to dark mode" : "Switch to light mode"}
@@ -184,7 +229,7 @@ export function SiteShell({ children }: { children: React.ReactNode }) {
               onClick={() => setMenuOpen((o) => !o)}
               aria-expanded={menuOpen}
               aria-controls="mobile-nav-drawer"
-              className="lg:hidden font-tech inline-flex items-center justify-center min-h-[44px] px-3.5 text-xs uppercase rounded-[30px] border transition-colors"
+              className="lg:hidden font-tech inline-flex items-center justify-center min-h-[44px] px-3 text-xs uppercase rounded-[30px] border transition-colors shrink-0"
               style={{
                 borderColor: "var(--fg-color)",
                 backgroundColor: menuOpen ? "var(--accent-color)" : "transparent",
@@ -216,13 +261,13 @@ export function SiteShell({ children }: { children: React.ReactNode }) {
             <AnimatedBorders left right />
             <nav aria-label="Mobile Primary">
               <ol className="list-none m-0 p-0">
-                {[{ label: "HOME", href: "/" }, ...NAV_ITEMS].map((item, idx) => (
+                {[{ label: "HOME", href: "/" }, ...navItems].map((item, idx) => (
                   <li key={item.href} className="relative">
                     <Link
                       href={item.href}
                       onClick={() => setMenuOpen(false)}
                       aria-current={pathname === item.href ? "page" : undefined}
-                      className="font-tech flex items-center justify-between h-[72px] px-5 text-base uppercase no-underline transition-colors hover:bg-[var(--accent-color)] hover:text-[#252424]"
+                      className="font-tech flex items-center justify-between h-[68px] px-5 text-base uppercase no-underline transition-colors hover:bg-[var(--accent-color)] hover:text-[#252424]"
                       style={{ color: "var(--fg-color)" }}
                     >
                       <span className="text-xs opacity-60">0{idx + 1}</span>
@@ -234,7 +279,14 @@ export function SiteShell({ children }: { children: React.ReactNode }) {
               </ol>
             </nav>
 
-            <div className="relative px-5 py-6">
+            <div className="relative px-5 py-6 flex flex-col gap-3">
+              <div
+                className="font-tech px-4 py-3 border text-xs uppercase flex items-center justify-between"
+                style={{ borderColor: "var(--border-color)", color: "var(--mid-color)" }}
+              >
+                <span>ACTIVE INSTANCE</span>
+                <span style={{ color: "var(--fg-color)" }}>{serverId}</span>
+              </div>
               <button
                 type="button"
                 onClick={toggleTheme}
@@ -276,7 +328,7 @@ export function SiteShell({ children }: { children: React.ReactNode }) {
       >
         <AnimatedBorders top />
         <ul className="w-full flex items-center justify-between list-none m-0 p-0">
-          {NAV_ITEMS.map((item) => {
+          {navItems.map((item) => {
             const active = pathname === item.href || pathname.startsWith(`${item.href}/`);
             return (
               <li key={item.href}>

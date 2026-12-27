@@ -4,6 +4,8 @@ export interface TeamMember {
   firstName: string;
   nim: string;
   role: string;
+  peran?: string;
+  spesialisasi?: string;
   initials: string;
   focus: string[];
   bio: string;
