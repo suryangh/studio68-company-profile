@@ -114,7 +114,7 @@ export const TEAM_MEMBERS: TeamMember[] = [
     name: "Muhammad Hafid Sukarno",
     firstName: "Hafid",
     nim: "102022680016",
-    role: "Full Stack Engineer",
+    role: "Full Stack Developer",
     initials: "MHS",
     focus: [
       "Next.js & React",

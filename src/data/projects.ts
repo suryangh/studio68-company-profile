@@ -89,7 +89,7 @@ export const PROJECTS: ProjectCaseStudy[] = [
     credits: [
       { role: "DEVSECMLOPS ENGINEER", memberSlug: "muhamad-surya-nugraha" },
       { role: "CYBERSECURITY RED TEAM", memberSlug: "tegar-fadillah" },
-      { role: "FULL STACK ENGINEER", memberSlug: "muhammad-hafid-sukarno" },
+      { role: "FULL STACK DEVELOPER", memberSlug: "muhammad-hafid-sukarno" },
       { role: "BACKEND & SYSTEMS", memberSlug: "m-syahputra-atanggae" },
       { role: "FRONTEND ARCHITECT", memberSlug: "kevin-septianus-tjahjadi" },
     ],
@@ -148,7 +148,7 @@ export const PROJECTS: ProjectCaseStudy[] = [
     ],
     credits: [
       { role: "FRONTEND ARCHITECT", memberSlug: "kevin-septianus-tjahjadi" },
-      { role: "FULL STACK ENGINEER", memberSlug: "muhammad-hafid-sukarno" },
+      { role: "FULL STACK DEVELOPER", memberSlug: "muhammad-hafid-sukarno" },
       { role: "DEVSECMLOPS", memberSlug: "muhamad-surya-nugraha" },
       { role: "CYBERSECURITY RED TEAM", memberSlug: "tegar-fadillah" },
       { role: "SYSTEMS ENGINEER", memberSlug: "m-syahputra-atanggae" },
@@ -208,7 +208,7 @@ export const PROJECTS: ProjectCaseStudy[] = [
     ],
     credits: [
       { role: "BACKEND & SYSTEMS", memberSlug: "m-syahputra-atanggae" },
-      { role: "FULL STACK ENGINEER", memberSlug: "muhammad-hafid-sukarno" },
+      { role: "FULL STACK DEVELOPER", memberSlug: "muhammad-hafid-sukarno" },
       { role: "DEVSECMLOPS ENGINEER", memberSlug: "muhamad-surya-nugraha" },
       { role: "CYBERSECURITY RED TEAM", memberSlug: "tegar-fadillah" },
       { role: "FRONTEND ARCHITECT", memberSlug: "kevin-septianus-tjahjadi" },
@@ -292,7 +292,7 @@ export const PROJECTS: ProjectCaseStudy[] = [
     ],
     credits: [
       { role: "FRONTEND ARCHITECT", memberSlug: "kevin-septianus-tjahjadi" },
-      { role: "FULL STACK ENGINEER", memberSlug: "muhammad-hafid-sukarno" },
+      { role: "FULL STACK DEVELOPER", memberSlug: "muhammad-hafid-sukarno" },
     ],
   },
   {
@@ -331,7 +331,7 @@ export const PROJECTS: ProjectCaseStudy[] = [
       },
     ],
     credits: [
-      { role: "FULL STACK ENGINEER", memberSlug: "muhammad-hafid-sukarno" },
+      { role: "FULL STACK DEVELOPER", memberSlug: "muhammad-hafid-sukarno" },
       { role: "CYBERSECURITY RED TEAM", memberSlug: "tegar-fadillah" },
       { role: "FRONTEND ARCHITECT", memberSlug: "kevin-septianus-tjahjadi" },
     ],
